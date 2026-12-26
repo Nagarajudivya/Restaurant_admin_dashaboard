@@ -1,0 +1,89 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/rubik';
+
+/* The look: white panels floating on a warm grey, orange for actions, food photos on near-black. */
+@theme {
+  --font-sans: 'Rubik Variable', system-ui, sans-serif;
+  --font-display: 'Rubik Variable', system-ui, sans-serif;
+
+  /* White text needs brand-600 or darker. brand-500 is for shapes, icons and very large text. */
+  --color-brand-50: #fff4ed;
+  --color-brand-100: #ffe5d5;
+  --color-brand-200: #ffcbaa;
+  --color-brand-300: #ffab78;
+  --color-brand-500: #f56a1c;
+  --color-brand-600: #d14807;
+  --color-brand-700: #ae3903;
+  --color-brand-900: #5e2006;
+
+  --color-night-100: #e9ddd6;
+  --color-night-800: #33241d;
+  --color-night-900: #1d1411;
+
+  --color-ink-50: #f3efec;
+  --color-ink-100: #efeae7;
+  --color-ink-200: #e5deda;
+  --color-ink-300: #cfc5bf;
+  --color-ink-400: #94877f;
+  --color-ink-500: #756a63;
+  --color-ink-600: #615751;
+  --color-ink-700: #4a413c;
+  --color-ink-800: #312a26;
+  --color-ink-900: #1b1614;
+}
+
+@layer base {
+  body {
+    @apply bg-ink-50 font-sans text-ink-900 antialiased;
+  }
+  /* A fixed layer instead of background-attachment: fixed, which phones scroll badly. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(115deg, #ececec 30%, #f3e6df 65%, #f9d5c0);
+    @apply print:hidden;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display leading-tight tracking-tight;
+  }
+}
+
+/* The page behind an open dialog must not scroll. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+/* A white card that seems to float. */
+@utility panel {
+  border-radius: 1.5rem;
+  background: rgb(255 255 255 / 0.92);
+  box-shadow:
+    0 1px 2px rgb(60 30 10 / 0.05),
+    0 8px 24px rgb(60 30 10 / 0.05);
+}
+
+/* Near-black with a warm light from the right. */
+@utility dark-food {
+  background: radial-gradient(circle at 95% 10%, #7a2f0c, transparent 60%) var(--color-night-900);
+}
+
+/* A paper order ticket, torn off at the bottom. The paper is a layer behind the content, so the shadow follows the torn edge. */
+@utility ticket {
+  position: relative;
+  isolation: isolate;
+  padding-bottom: 1.75rem;
+  filter: drop-shadow(0 1px 1px rgb(60 30 10 / 0.14)) drop-shadow(0 4px 10px rgb(60 30 10 / 0.07));
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 1.5rem 1.5rem 0 0;
+    background: white;
+    mask: radial-gradient(circle at 50% 100%, transparent 5px, black 5.5px) 0 100% / 16px 100%;
+  }
+}

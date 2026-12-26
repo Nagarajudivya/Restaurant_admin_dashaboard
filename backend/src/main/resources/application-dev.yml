@@ -1,0 +1,16 @@
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+
+app:
+  security:
+    # Local development uses plain HTTP.
+    refresh-cookie-secure: false
+
+logging:
+  level:
+    com.restaurantqr: DEBUG
+    # Shows the SQL that Hibernate runs
+    org.hibernate.SQL: DEBUG

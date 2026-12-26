@@ -1,0 +1,7 @@
+# Fills the database with example restaurants. Only for trying the app on a local computer.
+app:
+  demo:
+    # The password of all demo accounts. There is no default, so nobody can guess it.
+    password: ${DEMO_PASSWORD:}
+    # true deletes the demo restaurants and accounts instead of adding them.
+    remove: ${DEMO_REMOVE:false}

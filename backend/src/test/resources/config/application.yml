@@ -1,0 +1,9 @@
+app:
+  public-base-url: https://menu.test/
+  storage:
+    directory: target/test-uploads
+  security:
+    jwt-secret: test-only-secret-that-is-long-enough-0123456789
+  super-admin:
+    email: admin@test.local
+    password: admin-test-password

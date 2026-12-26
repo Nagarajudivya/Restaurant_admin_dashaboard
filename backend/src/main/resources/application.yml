@@ -1,0 +1,78 @@
+# Safe defaults for every environment. Development conveniences are in application-dev.yml.
+spring:
+  application:
+    name: restaurant-qr-backend
+  config:
+    # Local settings, read from the folder the app is started in. Real environment variables win.
+    import: "optional:file:.env[.properties]"
+  jackson:
+    factory:
+      constraints:
+        read:
+          # Bytes of JSON in one request. Without a limit, one huge request could fill the memory.
+          max-document-length: 1000000
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/qrgenerator}
+    username: ${DB_USERNAME:restaurantqr}
+    password: ${DB_PASSWORD:}
+  jpa:
+    # Database access must finish inside the service layer.
+    open-in-view: false
+    hibernate:
+      # Flyway owns the schema. Hibernate only checks that entities match it.
+      ddl-auto: validate
+    properties:
+      hibernate.jdbc.time_zone: UTC
+      # Opening hours are wall-clock times; this stops them being shifted to UTC.
+      hibernate.type.java_time_use_direct_jdbc: true
+      # Loads the items of up to 50 orders with one query instead of one query per order.
+      hibernate.default_batch_fetch_size: 50
+
+server:
+  port: ${SERVER_PORT:8080}
+  shutdown: graceful
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+
+app:
+  # Address customers open after scanning. It becomes part of every printed QR code.
+  public-base-url: ${APP_PUBLIC_BASE_URL:http://localhost:5173}
+  security:
+    # Signs access tokens. At least 32 characters; the app refuses to start without it.
+    jwt-secret: ${JWT_SECRET:}
+    access-token-ttl: 15m
+    refresh-token-ttl: 7d
+    # Browsers send Secure cookies only over HTTPS.
+    refresh-cookie-secure: true
+    # Logins and registrations allowed from one IP address.
+    auth-attempts-per-minute: ${AUTH_ATTEMPTS_PER_MINUTE:10}
+    # Only needed when the frontend is served from a different origin than the API.
+    allowed-origins: ${ALLOWED_ORIGINS:}
+  storage:
+    # Uploaded images. Relative paths start from the folder the app is started in.
+    directory: ${UPLOAD_DIR:uploads}
+  super-admin:
+    # Creates the first platform administrator at startup when both are set.
+    email: ${SUPER_ADMIN_EMAIL:}
+    password: ${SUPER_ADMIN_PASSWORD:}
+
+logging:
+  pattern:
+    correlation: "[%X{requestId:-}] "
